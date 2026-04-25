@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body oncontextmenu="return false;">
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/profile">Profile</a>
+</nav>
+
+<h1>Upload Artwork</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Title" required>
+
+    <input type="text" name="category" placeholder="Category" required>
+
+    <textarea name="description" placeholder="Description"></textarea>
+
+    <input type="number" name="price" placeholder="Price ₹">
+
+    <label>
+        <input type="checkbox" name="is_for_sale">
+        Mark as For Sale
+    </label>
+
+    <input type="file" name="image" required>
+
+    <button type="submit">Upload</button>
+</form>
+
+</body>
+</html>

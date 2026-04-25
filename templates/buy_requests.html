@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Requests</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body oncontextmenu="return false;">
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/upload">Upload</a>
+    <a href="/profile">Profile</a>
+</nav>
+
+<h1>Buy Requests</h1>
+
+<div class="container">
+
+{% if requests_data %}
+    {% for item in requests_data %}
+        <div class="card">
+
+            <!-- IMAGE -->
+            <div class="image-box">
+                <img src="/static/uploads/{{ item.artwork.image }}" draggable="false">
+                <div class="watermark">© ArtOGram</div>
+            </div>
+
+            <h3>{{ item.artwork.title }}</h3>
+
+            <p><b>💰 Price:</b> ₹{{ item.artwork.price }}</p>
+            <p><b>👤 Buyer:</b> {{ item.buyer.username }}</p>
+
+            {% if item.request.message %}
+                <p><b>💬 Message:</b> {{ item.request.message }}</p>
+            {% endif %}
+
+            <p><b>Status:</b> {{ item.request.status }}</p>
+
+            <!-- RESPONSE FORM -->
+            {% if item.request.status == "Pending" %}
+                <form method="POST" action="/respond_request/{{ item.request.id }}">
+
+                    <input type="text" name="contact" placeholder="Enter contact (phone/email)">
+
+                    <button type="submit" name="action" value="accept">✅ Accept</button>
+                    <button type="submit" name="action" value="reject">❌ Reject</button>
+
+                </form>
+            {% else %}
+                {% if item.request.status == "Accepted" %}
+                    <p><b>📞 Shared Contact:</b> {{ item.request.contact }}</p>
+                {% endif %}
+            {% endif %}
+
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No buy requests yet.</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>

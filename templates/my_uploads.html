@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Uploads</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/upload">Upload</a>
+    <a href="/profile">Profile</a>
+</nav>
+
+<h1>My Uploaded Artworks</h1>
+
+<div class="container">
+
+{% if artworks %}
+    {% for art in artworks %}
+        <div class="card">
+            <img src="/static/uploads/{{ art.image }}">
+            <h3>{{ art.title }}</h3>
+            <p>{{ art.category }}</p>
+            <a href="/edit_artwork/{{ art.id }}">
+    <button>✏️ Edit</button>
+</a>
+
+            <!-- DELETE BUTTON -->
+            <a href="/delete_artwork/{{ art.id }}">
+                <button>🗑️ Delete</button>
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>You have not uploaded any artworks yet.</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>

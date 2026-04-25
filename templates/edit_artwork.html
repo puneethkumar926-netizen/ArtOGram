@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Artwork</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/my_uploads">My Uploads</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/profile">Profile</a>
+</nav>
+
+<h1>Edit Artwork</h1>
+
+<form method="POST">
+    <input type="text" name="title" value="{{ artwork.title }}" required>
+
+    <input type="text" name="category" value="{{ artwork.category }}" required>
+
+    <textarea name="description">{{ artwork.description }}</textarea>
+
+    <input type="number" name="price" value="{{ artwork.price or '' }}" placeholder="Price ₹">
+
+    <label>
+        <input type="checkbox" name="is_for_sale" {% if artwork.is_for_sale %}checked{% endif %}>
+        Mark as For Sale
+    </label>
+
+    <button type="submit">Update Artwork</button>
+</form>
+
+</body>
+</html>

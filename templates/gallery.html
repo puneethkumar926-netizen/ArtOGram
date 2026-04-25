@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body oncontextmenu="return false;">
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/upload">Upload</a>
+    <a href="/profile">Profile</a>
+    <a href="/saved">Saved</a>
+</nav>
+
+<h1>Art Gallery</h1>
+
+<form method="GET" action="/gallery">
+    <input type="text" name="search" placeholder="Search..." value="{{ search or '' }}">
+    <button type="submit">Search</button>
+</form>
+
+<div class="container">
+
+{% for art in artworks %}
+<div class="card">
+
+    <!-- IMAGE -->
+    <div class="image-box">
+        <img src="/static/uploads/{{ art.image }}" draggable="false">
+        <div class="watermark">© ArtOGram</div>
+    </div>
+
+    <h3>{{ art.title }}</h3>
+    <p>{{ art.category }}</p>
+
+    <!-- SELLING SECTION -->
+    {% if art.is_for_sale %}
+        <p class="price">💰 ₹{{ art.price }}</p>
+
+        <button class="market-btn" onclick="toggleForm({{ art.id }})">
+            🛒 Buy Original Sketch
+        </button>
+
+        <form id="buyForm{{ art.id }}" method="POST" action="/buy/{{ art.id }}" style="display:none; margin-top:10px;">
+            <input type="text" name="message" placeholder="Message to artist">
+            <button type="submit">Send Request</button>
+        </form>
+
+        <!-- BUY STATUS -->
+        {% if session.get('user_id') %}
+            {% for req in requests if req.artwork_id == art.id and req.buyer_id == session['user_id'] %}
+                
+                {% if req.status == "Accepted" %}
+                    <span class="badge accepted">Accepted</span>
+                    <p><b>📞 Contact:</b> {{ req.contact }}</p>
+
+                {% elif req.status == "Pending" %}
+                    <span class="badge pending">Request Pending</span>
+
+                {% elif req.status == "Rejected" %}
+                    <span class="badge rejected">Request Rejected</span>
+
+                {% endif %}
+
+            {% endfor %}
+        {% endif %}
+
+    {% else %}
+        <p><b>Display Only</b></p>
+    {% endif %}
+
+    <!-- LIKE + SAVE -->
+    <a href="/like/{{ art.id }}">
+        <button>❤️ Like</button>
+    </a>
+
+    <a href="/save/{{ art.id }}">
+        <button>🔖 Save</button>
+    </a>
+
+    <p>
+        Likes:
+        {{ likes | selectattr("artwork_id", "equalto", art.id) | list | length }}
+    </p>
+
+    <!-- COMMENTS -->
+    <form method="POST" action="/comment/{{ art.id }}">
+        <input type="text" name="text" placeholder="Write a comment..." required>
+        <button type="submit">💬 Comment</button>
+    </form>
+
+    <div>
+        {% for c in comments if c.artwork_id == art.id %}
+            {% for u in users if u.id == c.user_id %}
+                <p>💬 <b>{{ u.username }}:</b> {{ c.text }}</p>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+    <p class="copyright">
+        Unauthorized copying or downloading is prohibited.
+    </p>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- JS -->
+<script>
+function toggleForm(id) {
+    var form = document.getElementById("buyForm" + id);
+    form.style.display = (form.style.display === "none") ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
